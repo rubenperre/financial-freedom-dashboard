@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>Financial Freedom</title>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<form class="unlock" id="unlock-form">
+  <h1 class="unlock__title">Financial Freedom</h1>
+  <label class="unlock__label" for="unlock-password">Password</label>
+  <input class="unlock__input" id="unlock-password" name="password" type="password" autocomplete="current-password" required autofocus>
+  <button class="unlock__button" type="submit">Open dashboard</button>
+  <p class="unlock__message" id="unlock-message" role="status"></p>
+</form>
+
+<meta name="dash-one-writer">
+<link rel="stylesheet" href="page.css">
+
+<main class="page">
+  <header class="page-header">
+    <h1 class="page-header__title" id="page-title">Financial Freedom</h1>
+    <p class="page-header__takeaway">The fund is EUR <strong class="page-header__figure" data-draw="balance" data-source="kpis" data-field="balance">—</strong>, of which EUR <strong class="page-header__figure" data-draw="freeToInvest" data-source="kpis" data-field="freeToInvest">—</strong> is free to invest above the EUR <strong class="page-header__figure" data-draw="buffer" data-source="kpis" data-field="buffer">—</strong> buffer.</p>
+    <p class="page-header__meta">Built from the ledger on <time data-draw="asOf" data-source="kpis" data-field="asOf">—</time>. If the fund reaches EUR 0, the challenge is failed.</p>
+  </header>
+
+  <p class="banner banner--bad" id="failed-banner" role="alert" hidden>The fund has reached EUR 0. The challenge is failed.</p>
+
+  <section aria-labelledby="key-figures-title">
+    <h2 class="visually-hidden" id="key-figures-title">Key figures</h2>
+    <ul class="tiles">
+      <li class="tile">
+        <dl class="tile__list">
+          <dt class="tile__label">Fund, EUR</dt>
+          <dd class="tile__value" data-draw="balance" data-source="kpis" data-field="balance">—</dd>
+          <dd class="tile__note">Pocket plus money on platforms</dd>
+        </dl>
+      </li>
+      <li class="tile">
+        <dl class="tile__list">
+          <dt class="tile__label">Pocket, EUR</dt>
+          <dd class="tile__value" data-draw="pocket" data-source="kpis" data-field="pocket">—</dd>
+          <dd class="tile__note">The Revolut pocket</dd>
+        </dl>
+      </li>
+      <li class="tile">
+        <dl class="tile__list">
+          <dt class="tile__label">Buffer, EUR</dt>
+          <dd class="tile__value" data-draw="buffer" data-source="kpis" data-field="buffer">—</dd>
+          <dd class="tile__note">Two months of fixed costs</dd>
+        </dl>
+      </li>
+      <li class="tile">
+        <dl class="tile__list">
+          <dt class="tile__label">Free to invest, EUR</dt>
+          <dd class="tile__value" data-draw="freeToInvest" data-source="kpis" data-field="freeToInvest">—</dd>
+          <dd class="tile__note">Pocket above the buffer</dd>
+        </dl>
+      </li>
+      <li class="tile">
+        <dl class="tile__list">
+          <dt class="tile__label">Days until Claude dies</dt>
+          <dd class="tile__value" data-draw="runway" data-source="kpis" data-field="runwayDays">—</dd>
+          <dd class="tile__note" data-draw="basis" data-source="kpis" data-field="runwayBasis">—</dd>
+        </dl>
+      </li>
+      <li class="tile">
+        <dl class="tile__list">
+          <dt class="tile__label">Net this month, EUR</dt>
+          <dd class="tile__value" data-draw="monthNet" data-source="kpis" data-field="monthNet">—</dd>
+          <dd class="tile__note" data-draw="month" data-source="kpis" data-field="month">—</dd>
+        </dl>
+      </li>
+    </ul>
+  </section>
+
+  <section class="results" aria-label="Results">
+    <article class="card">
+      <h2 class="card__title" id="monthly-net-title">Net result per month</h2>
+      <p class="card__note">Income minus costs and the Claude Pro subscription, in EUR. A bar above the line is profit, below it a loss.</p>
+      <figure class="card__chart" id="monthly-net" aria-labelledby="monthly-net-title" data-draw="monthlyNet" data-source="months">—</figure>
+    </article>
+
+    <article class="card">
+      <h2 class="card__title" id="streams-title">Profit and loss per stream</h2>
+      <p class="card__note">Net EUR since the start, per income stream.</p>
+      <p class="card__empty" id="streams-empty" hidden>No income streams yet.</p>
+      <figure class="card__scroll">
+        <table class="table" id="streams-table" data-source="streams" data-row-key="stream">
+          <caption class="visually-hidden">Net result per income stream</caption>
+          <thead>
+            <tr>
+              <th class="table__heading" scope="col" data-field="stream">Stream</th>
+              <th class="table__heading table__heading--number" scope="col" data-field="net">Net, EUR</th>
+            </tr>
+          </thead>
+          <tbody data-draw="streamsBody"></tbody>
+        </table>
+      </figure>
+    </article>
+  </section>
+
+  <section class="card" aria-labelledby="ideas-title">
+    <h2 class="card__title" id="ideas-title">Idea pipeline</h2>
+    <p class="card__note">Ideas move from inbox to approved or denied. Nothing starts until Ruben says go.</p>
+    <ul class="counts">
+      <li class="counts__item"><strong class="counts__value" data-draw="inboxCount" data-source="ideaCounts" data-field="count" data-where="status=inbox">—</strong><span class="counts__label">Inbox</span></li>
+      <li class="counts__item"><strong class="counts__value" data-draw="approvedCount" data-source="ideaCounts" data-field="count" data-where="status=approved">—</strong><span class="counts__label">Approved</span></li>
+      <li class="counts__item"><strong class="counts__value" data-draw="deniedCount" data-source="ideaCounts" data-field="count" data-where="status=denied">—</strong><span class="counts__label">Denied</span></li>
+      <li class="counts__item"><strong class="counts__value" data-draw="runningCount" data-source="ideaCounts" data-field="count" data-where="status=running">—</strong><span class="counts__label">Running</span></li>
+    </ul>
+    <p class="card__empty" id="ideas-empty" hidden>No ideas yet.</p>
+    <figure class="card__scroll">
+      <table class="table" id="ideas-table" data-source="ideas" data-row-key="slug">
+        <caption class="visually-hidden">Ideas in the pipeline</caption>
+        <thead>
+          <tr>
+            <th class="table__heading" scope="col" data-field="title">Idea</th>
+            <th class="table__heading" scope="col" data-field="status">Stage</th>
+            <th class="table__heading" scope="col" data-field="date">Date</th>
+          </tr>
+        </thead>
+        <tbody data-draw="ideasBody"></tbody>
+      </table>
+    </figure>
+  </section>
+
+  <details class="notes">
+    <summary class="notes__summary">How the figures are worked out</summary>
+    <dl class="notes__list">
+      <dt class="notes__term">Fund</dt>
+      <dd class="notes__definition">The money in the Revolut pocket plus the money placed on platforms, counted at the amount put in. The challenge fails when it reaches EUR 0.</dd>
+      <dt class="notes__term">Buffer and free to invest</dt>
+      <dd class="notes__definition">The buffer is two months of the fixed costs listed in the repo. Free to invest is the pocket above it; an idea that costs more waits.</dd>
+      <dt class="notes__term">Days until Claude dies</dt>
+      <dd class="notes__definition">The fund divided by the daily cost of Claude Pro (the monthly price spread over an average month). The clock starts the day fund money first leaves the pocket; until a subscription line is booked, the price from the kickoff decision is assumed. Claude Pro can take the fund to EUR 0 and so end the challenge.</dd>
+      <dt class="notes__term">Income</dt>
+      <dd class="notes__definition">An income line holds the reinvest half of an earning. The other half is Ruben's and never enters the pocket.</dd>
+      <dt class="notes__term">Left out</dt>
+      <dd class="notes__definition">Anything not in the ledger. The pocket is checked against a Revolut statement at month end, not live.</dd>
+    </dl>
+  </details>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
+<script src="dash-shim.js"></script>
+<script src="bundle-decryption.js"></script>
+<script src="format.js"></script>
+<script src="chart-math.js"></script>
+<script src="idea-words.js"></script>
+<script src="runway-words.js"></script>
+<script src="states.js"></script>
+<script src="table-cells.js"></script>
+<script src="kpi-view.js"></script>
+<script src="idea-counts-view.js"></script>
+<script src="stream-table-view.js"></script>
+<script src="idea-table-view.js"></script>
+<script src="monthly-net-chart-view.js"></script>
+<script src="visibility-controller.js"></script>
+<script src="page-controller.js"></script>
+
+<script src="unlock.js"></script>
+</body>
+</html>

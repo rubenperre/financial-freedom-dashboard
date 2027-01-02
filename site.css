@@ -1,0 +1,107 @@
+/* What the claude.ai dashboard runtime gives the page for free: the theme tokens page.css reads, in light and dark. */
+:root {
+  color-scheme: light dark;
+  --color-bg: #faf9f5;
+  --color-panel: #ffffff;
+  --color-fg: #1f1e1d;
+  --color-fg-muted: #66645f;
+  --color-border-line: #e3e0d8;
+  --color-ok: #2b7a4b;
+  --color-warn: #b7791f;
+  --color-bad: #c0392b;
+  --cds-border: #e3e0d8;
+  --cds-chart-grid: #e8e5dd;
+  --cds-chart-reference: #8a867d;
+  --cds-chart-status-critical: #c0392b;
+  --cds-text-secondary: #66645f;
+  --cds-surface-popover: #ffffff;
+  --cds-shadow-popover: 0 4px 16px rgba(0, 0, 0, 0.15);
+  --cds-font-size-caption: 0.8125rem;
+  --cds-font-size-body: 1rem;
+  --cds-font-size-heading: 1.125rem;
+  --cds-font-size-title: 1.5rem;
+  --cds-font-weight-medium: 500;
+  --cds-gap-xs: 0.25rem;
+  --cds-gap-sm: 0.5rem;
+  --cds-gap-md: 1rem;
+  --cds-gap-lg: 1.5rem;
+  --cds-pad-xs: 0.25rem;
+  --cds-pad-sm: 0.5rem;
+  --cds-pad-lg: 1.5rem;
+  --cds-radius: 0.5rem;
+  --font-anthropic-sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-anthropic-serif: Georgia, 'Times New Roman', serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #1f1e1d;
+    --color-panel: #2a2927;
+    --color-fg: #f0eee6;
+    --color-fg-muted: #a8a59c;
+    --color-border-line: #3d3b37;
+    --color-ok: #5cc48a;
+    --color-warn: #e0a84a;
+    --color-bad: #ef7a6c;
+    --cds-border: #3d3b37;
+    --cds-chart-grid: #35332f;
+    --cds-chart-reference: #8a867d;
+    --cds-chart-status-critical: #ef7a6c;
+    --cds-text-secondary: #a8a59c;
+    --cds-surface-popover: #2a2927;
+    --cds-shadow-popover: 0 4px 16px rgba(0, 0, 0, 0.5);
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-anthropic-sans);
+  font-size: var(--cds-font-size-body);
+}
+
+.unlock {
+  display: grid;
+  gap: var(--cds-gap-sm);
+  max-width: 22rem;
+  margin: 12vh auto 0;
+  padding: 0 var(--cds-gap-md);
+}
+
+.unlock[hidden] {
+  display: none;
+}
+
+.unlock__title {
+  margin: 0 0 var(--cds-gap-sm);
+  font-family: var(--font-anthropic-serif);
+  font-size: var(--cds-font-size-title);
+  font-weight: var(--cds-font-weight-medium);
+}
+
+.unlock__label {
+  color: var(--color-fg-muted);
+  font-size: var(--cds-font-size-caption);
+}
+
+.unlock__input,
+.unlock__button {
+  padding: var(--cds-pad-sm) var(--cds-gap-sm);
+  border: 1px solid var(--color-border-line);
+  border-radius: var(--cds-radius);
+  background: var(--color-panel);
+  color: var(--color-fg);
+  font: inherit;
+}
+
+.unlock__button {
+  cursor: pointer;
+}
+
+.unlock__message {
+  min-height: 1.5em;
+  margin: 0;
+  color: var(--color-bad);
+  font-size: var(--cds-font-size-caption);
+}
